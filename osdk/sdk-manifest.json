@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-crowdfun-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCrowdfundingFu",
+  "ontologySha256": "5e3b08e74c5d20d5b906e9bfd687f438ccb7eda938772fdb72fefda2f6098c1f",
+  "ontologyMetadataSha256": "3c2c6f097f141ff08fd241785d48dd0eb3b6c713aa42d4e09cb742db5b450fff",
+  "sdkTreeSha256": "9baa4e24d47d03135e0eeb689fb1b2f46fccd84b6e3466bb45c1be9882c47d6e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "029a8d362bbf55fc7570aa4425dfdafa8908aa0cb915e7350d9403e2d503af64"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e8ab893dc6a326e70dc3570a7cf13720f996a68625b2772b3d7916a478b280c5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "88b6965edd861c7ae66dc531f8504cac3f5085c63bb4fc1841aea7738615e0fc"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "6e71eb169914f143687f52054a93df0748f20667bc6f9fb8adf21a0f991f3b17"
+    },
+    {
+      "path": "sdk/ontology/actions/logShipmentWithTracking.ts",
+      "sha256": "6e781165cc05c25ba5ff602135060b8f2c4cd2971716911748c7016573e600f3"
+    },
+    {
+      "path": "sdk/ontology/actions/openFulfillmentPhase.ts",
+      "sha256": "8c96f9a9e6f4828b50ba4cff636751ed41beee12710f988bdd7464fb2a38cb3e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSurveyResponse.ts",
+      "sha256": "6be3964c22e7f313cab8f98d076b2edc911f61a66b7c41e60ac9961771cec486"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCreatorAccountability.ts",
+      "sha256": "23e8594717599d69cec6d72fc17c20ee588dab0740d279baaf62d95e75e8b85b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "92487a521bdc9b5d63a78a10f09b547b9ddb1db8ddad38d97b2150a3af4b36f8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6d751ba2f02adf5a2f0eff368bd239e188d52cdbffe66ad22355a77ad841720e"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "bc634a27b5a3ec40ca31e7ae178151c0307a357d8e03f6fa22b661d6388f0983"
+    },
+    {
+      "path": "sdk/ontology/objects/CreatorAccountability.ts",
+      "sha256": "bc26b30f1693fe4f954239b7e730f84b04eb69c4764f6dedbc62de9852ac4318"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfillmentPhase.ts",
+      "sha256": "754c2c0e162983d5e0ac899594f207521a6ed7f4555e513de46a0553f74e4423"
+    },
+    {
+      "path": "sdk/ontology/objects/RewardTier.ts",
+      "sha256": "201d1a976a2749d07385aa39f1414d4dc30670bd90a5dafc0e3fb3e1c5b6aa4b"
+    },
+    {
+      "path": "sdk/ontology/objects/ShipmentRecord.ts",
+      "sha256": "e3d4ff75201d69f371f99dfd885392d5936f44702aeb16a0c43bf5ade7b93539"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveyResponse.ts",
+      "sha256": "4ca27df972d35d491e41eea987672d7d940e17ca823a10bf89c1a23799e94818"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
