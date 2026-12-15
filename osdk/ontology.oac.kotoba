@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-crowdfunding-fulfillment
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.crowdfundingfulfillment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-crowdfunding-fulfillment")
+  (:iri-base "https://itonami.cloud/ns/crowdfunding-fulfillment#")
+
+  (class :crowdfunding-fulfillment/FulfillmentPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/phaseId)
+    (:required [:crowdfunding-fulfillment/phaseId :crowdfunding-fulfillment/phaseNumber :crowdfunding-fulfillment/phaseLabel :crowdfunding-fulfillment/isGateOpen :crowdfunding-fulfillment/openedAt :crowdfunding-fulfillment/tierId :crowdfunding-fulfillment/shipmentId :crowdfunding-fulfillment/entryId])
+    (:invariant "The advisor holds no addresses while writing records; :refunded is unreachable and no personal data may enter any record.")
+    (:meaning "Advisor node sealed into one node of a langgraph-clj StateGraph; produces fulfillment records that payout actors release money against."))
+
+  (class :crowdfunding-fulfillment/SurveyResponse
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/surveyId)
+    (:required [:crowdfunding-fulfillment/surveyId :crowdfunding-fulfillment/responseReference :crowdfunding-fulfillment/surveyType :crowdfunding-fulfillment/submittedAt :crowdfunding-fulfillment/isCustodial])
+    (:invariant "The governor never turns findings into a verdict; it holds no adjudicating authority.")
+    (:meaning "Independent governor that enforces domain rules from kotoba-lang/crowdfunding; governs but does not reimplement or adjudicate."))
+
+  (class :crowdfunding-fulfillment/ShipmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/shipmentId)
+    (:required [:crowdfunding-fulfillment/shipmentId :crowdfunding-fulfillment/trackingReference :crowdfunding-fulfillment/carrierName :crowdfunding-fulfillment/shippedAt :crowdfunding-fulfillment/isVerified :crowdfunding-fulfillment/surveyId :crowdfunding-fulfillment/accountabilityId])
+    (:invariant "Records cannot be written to a closed phase; phase transitions are recorded in the audit ledger.")
+    (:meaning "A 0→3 phase gate that controls when fulfillment records become eligible for payout release gates."))
+
+  (class :crowdfunding-fulfillment/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/entryId)
+    (:required [:crowdfunding-fulfillment/entryId :crowdfunding-fulfillment/eventType :crowdfunding-fulfillment/actorId :crowdfunding-fulfillment/occurredAt :crowdfunding-fulfillment/isImmutable])
+    (:invariant "Operations are idempotent and append-only; no operation may mutate a previously written record.")
+    (:meaning "An operation within the fulfillment pipeline that produces or validates records against domain rules."))
+
+  (class :crowdfunding-fulfillment/RewardTier
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/tierId)
+    (:required [:crowdfunding-fulfillment/tierId :crowdfunding-fulfillment/tierName :crowdfunding-fulfillment/contributionAmount :crowdfunding-fulfillment/fulfillmentObligations :crowdfunding-fulfillment/isActive])
+    (:invariant "Entries are immutable once written; the store is append-only with no delete or update capability.")
+    (:meaning "The append-only audit ledger store that persists all state transitions and governance decisions."))
+
+  (class :crowdfunding-fulfillment/CreatorAccountability
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-fulfillment/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-fulfillment/accountabilityId)
+    (:required [:crowdfunding-fulfillment/accountabilityId :crowdfunding-fulfillment/lastUpdateAt :crowdfunding-fulfillment/isResponsive :crowdfunding-fulfillment/fulfillmentProgressPercent :crowdfunding-fulfillment/riskLevel])
+    (:invariant "Simulations produce no persistent records and cannot trigger payout release gates.")
+    (:meaning "Simulation layer for testing fulfillment scenarios against domain rules without side effects."))
+
+  (relation :crowdfunding-fulfillment/tierHasFulfillmentPhase
+    (:from :crowdfunding-fulfillment/RewardTier)
+    (:to :crowdfunding-fulfillment/FulfillmentPhase)
+    (:foreign-key :crowdfunding-fulfillment/tierId))
+
+  (relation :crowdfunding-fulfillment/shipmentBelongsToPhase
+    (:from :crowdfunding-fulfillment/ShipmentRecord)
+    (:to :crowdfunding-fulfillment/FulfillmentPhase)
+    (:foreign-key :crowdfunding-fulfillment/shipmentId))
+
+  (relation :crowdfunding-fulfillment/surveyResponseLinkedToShipment
+    (:from :crowdfunding-fulfillment/SurveyResponse)
+    (:to :crowdfunding-fulfillment/ShipmentRecord)
+    (:foreign-key :crowdfunding-fulfillment/surveyId))
+
+  (relation :crowdfunding-fulfillment/auditEntryRecordsPhaseTransition
+    (:from :crowdfunding-fulfillment/AuditLedgerEntry)
+    (:to :crowdfunding-fulfillment/FulfillmentPhase)
+    (:foreign-key :crowdfunding-fulfillment/entryId))
+
+  (relation :crowdfunding-fulfillment/creatorAccountabilityTracksShipment
+    (:from :crowdfunding-fulfillment/CreatorAccountability)
+    (:to :crowdfunding-fulfillment/ShipmentRecord)
+    (:foreign-key :crowdfunding-fulfillment/accountabilityId))
+
+  (action :crowdfunding-fulfillment/open-fulfillment-phase
+    (:target :crowdfunding-fulfillment/FulfillmentPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a phase gate (0–3) to allow record entry and transitions the fulfillment lifecycle forward."))
+
+  (action :crowdfunding-fulfillment/log-shipment-with-tracking
+    (:target :crowdfunding-fulfillment/ShipmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a shipment record requiring a verifiable tracking reference; refuses entry without one."))
+
+  (action :crowdfunding-fulfillment/record-survey-response
+    (:target :crowdfunding-fulfillment/SurveyResponse)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Stores a backer survey answer as an opaque reference, enforcing the no-PII constraint."))
+
+  (action :crowdfunding-fulfillment/append-audit-entry
+    (:target :crowdfunding-fulfillment/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a state transition or governance decision."))
+
+  (action :crowdfunding-fulfillment/update-creator-accountability
+    (:target :crowdfunding-fulfillment/CreatorAccountability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the creator's responsiveness status and fulfillment progress percentage."))
+
+)
