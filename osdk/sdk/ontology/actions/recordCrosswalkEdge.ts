@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logShipmentWithTracking {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accountabilityId: {
-      displayName: 'AccountabilityId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    carrierName: {
-      displayName: 'CarrierName';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace logShipmentWithTracking {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,32 +53,32 @@ export namespace logShipmentWithTracking {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    shippedAt: {
-      displayName: 'ShippedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    surveyId: {
-      displayName: 'SurveyId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    trackingReference: {
-      displayName: 'TrackingReference';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +98,16 @@ export namespace logShipmentWithTracking {
   };
 
   /**
-   * Appends a shipment record requiring a verifiable tracking reference; refuses entry without one.
+   * Record a verified crosswalk edge from CROWDFUNDING-FULFILLMENT.
    */
   export interface Params {
-    readonly accountabilityId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly carrierName: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace logShipmentWithTracking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shippedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surveyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly trackingReference: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace logShipmentWithTracking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a shipment record requiring a verifiable tracking reference; refuses entry without one.
+     * Record a verified crosswalk edge from CROWDFUNDING-FULFILLMENT.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logShipmentWithTracking.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logShipmentWithTracking.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Appends a shipment record requiring a verifiable tracking reference; refuses entry without one.
+ * Record a verified crosswalk edge from CROWDFUNDING-FULFILLMENT.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [accountabilityId]
- * @param {ActionParam.PrimitiveType<"string">} carrierName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} shipmentId
- * @param {ActionParam.PrimitiveType<"timestamp">} shippedAt
- * @param {ActionParam.PrimitiveType<"string">} [surveyId]
- * @param {ActionParam.PrimitiveType<"string">} trackingReference
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logShipmentWithTracking extends ActionDefinition<logShipmentWithTracking.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logShipmentWithTracking';
-    description: 'Appends a shipment record requiring a verifiable tracking reference; refuses entry without one.';
-    displayName: 'Log Shipment';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from CROWDFUNDING-FULFILLMENT.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ShipmentRecord: {
+      CrowdfundingFulfillmentCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: logShipmentWithTracking.ParamsDefinition;
-    rid: 'ri.action.log-shipment-with-tracking';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-shipment-with-tracking';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: logShipmentWithTracking.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'logShipmentWithTracking';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'log-shipment-with-tracking';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logShipmentWithTracking: logShipmentWithTracking = {
-  apiName: 'logShipmentWithTracking',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'log-shipment-with-tracking',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

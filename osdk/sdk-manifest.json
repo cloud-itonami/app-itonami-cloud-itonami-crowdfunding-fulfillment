@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-crowdfun-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCrowdfundingFu",
-  "ontologySha256": "5e3b08e74c5d20d5b906e9bfd687f438ccb7eda938772fdb72fefda2f6098c1f",
-  "ontologyMetadataSha256": "3c2c6f097f141ff08fd241785d48dd0eb3b6c713aa42d4e09cb742db5b450fff",
-  "sdkTreeSha256": "9baa4e24d47d03135e0eeb689fb1b2f46fccd84b6e3466bb45c1be9882c47d6e",
-  "fileCount": 19,
+  "ontologySha256": "24e2807273e027fcefa9300207ef67ddafb1191c0427b164852c57855ccf2109",
+  "ontologyMetadataSha256": "846fdc1457c3a338c9fec4b785fda527ee23a696be78d1d0306a78cc739de142",
+  "sdkTreeSha256": "98a66aa6382dbe0d0bd7a4d17723ec8e7efbfe212ce40c96dafdfef29777b2b0",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,31 +12,23 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "e8ab893dc6a326e70dc3570a7cf13720f996a68625b2772b3d7916a478b280c5"
+      "sha256": "ca6805bfd63d284d62ae849a4852206a52dad14b6b1a60b84f8d6bd767053f25"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "88b6965edd861c7ae66dc531f8504cac3f5085c63bb4fc1841aea7738615e0fc"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/appendAuditEntry.ts",
-      "sha256": "6e71eb169914f143687f52054a93df0748f20667bc6f9fb8adf21a0f991f3b17"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "102a1c7361d74778de3be533fb15f0d81bb82573f974261165ba902973548da8"
     },
     {
-      "path": "sdk/ontology/actions/logShipmentWithTracking.ts",
-      "sha256": "6e781165cc05c25ba5ff602135060b8f2c4cd2971716911748c7016573e600f3"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "6396adb7c58fb504cce390f376e472d01a975f461c8246a6410406a6bb713594"
     },
     {
-      "path": "sdk/ontology/actions/openFulfillmentPhase.ts",
-      "sha256": "8c96f9a9e6f4828b50ba4cff636751ed41beee12710f988bdd7464fb2a38cb3e"
-    },
-    {
-      "path": "sdk/ontology/actions/recordSurveyResponse.ts",
-      "sha256": "6be3964c22e7f313cab8f98d076b2edc911f61a66b7c41e60ac9961771cec486"
-    },
-    {
-      "path": "sdk/ontology/actions/updateCreatorAccountability.ts",
-      "sha256": "23e8594717599d69cec6d72fc17c20ee588dab0740d279baaf62d95e75e8b85b"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "12bf1fab8a27d6fad1f58fb7bfb80af92651f4ec738e4d53e2f3a21bb319c120"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "92487a521bdc9b5d63a78a10f09b547b9ddb1db8ddad38d97b2150a3af4b36f8"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "6d751ba2f02adf5a2f0eff368bd239e188d52cdbffe66ad22355a77ad841720e"
+      "sha256": "a637dafe593c740651a77338d9b7c7c76a558d98ae703de83dd9b79f422864cf"
     },
     {
-      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
-      "sha256": "bc634a27b5a3ec40ca31e7ae178151c0307a357d8e03f6fa22b661d6388f0983"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "7c95de73328518cb4cccc6c75bb3b9e9a4bfcf13484df6097f7ff0a8171c30c5"
     },
     {
-      "path": "sdk/ontology/objects/CreatorAccountability.ts",
-      "sha256": "bc26b30f1693fe4f954239b7e730f84b04eb69c4764f6dedbc62de9852ac4318"
+      "path": "sdk/ontology/objects/CrowdfundingFulfillmentConceptNode.ts",
+      "sha256": "53140599653c7de23a409bb5348c068f7862481b4277146ab020d3ed3b9eff6b"
     },
     {
-      "path": "sdk/ontology/objects/FulfillmentPhase.ts",
-      "sha256": "754c2c0e162983d5e0ac899594f207521a6ed7f4555e513de46a0553f74e4423"
+      "path": "sdk/ontology/objects/CrowdfundingFulfillmentCrosswalkEdge.ts",
+      "sha256": "46ea29c938d7a8483003180487f6ccb7493b1cb13f2ad06f02befc47be1ea04f"
     },
     {
-      "path": "sdk/ontology/objects/RewardTier.ts",
-      "sha256": "201d1a976a2749d07385aa39f1414d4dc30670bd90a5dafc0e3fb3e1c5b6aa4b"
+      "path": "sdk/ontology/objects/CrowdfundingFulfillmentReceipt.ts",
+      "sha256": "b5bf394900f420a21f229d8edc9509ee02abae56ec5d7ae8f43da2b6b032eeaf"
     },
     {
-      "path": "sdk/ontology/objects/ShipmentRecord.ts",
-      "sha256": "e3d4ff75201d69f371f99dfd885392d5936f44702aeb16a0c43bf5ade7b93539"
+      "path": "sdk/ontology/objects/CrowdfundingFulfillmentSchemeEntry.ts",
+      "sha256": "b539207cb903efccd139d7ac1b323bba355a057e5f4c141f2e3decca934474f5"
     },
     {
-      "path": "sdk/ontology/objects/SurveyResponse.ts",
-      "sha256": "4ca27df972d35d491e41eea987672d7d940e17ca823a10bf89c1a23799e94818"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "8d7bce0c4b6ff3f92f06033fe4fa44db49426449d936b82f523c5454acbe7da7"
     },
     {
       "path": "sdk/ontology/queries.ts",
