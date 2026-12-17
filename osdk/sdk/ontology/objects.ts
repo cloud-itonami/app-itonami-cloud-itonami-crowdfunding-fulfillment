@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CreatorAccountability } from './objects/CreatorAccountability.js';
-export { FulfillmentPhase } from './objects/FulfillmentPhase.js';
-export { RewardTier } from './objects/RewardTier.js';
-export { ShipmentRecord } from './objects/ShipmentRecord.js';
-export { SurveyResponse } from './objects/SurveyResponse.js';
+export { CrowdfundingFulfillmentConceptNode } from './objects/CrowdfundingFulfillmentConceptNode.js';
+export { CrowdfundingFulfillmentCrosswalkEdge } from './objects/CrowdfundingFulfillmentCrosswalkEdge.js';
+export { CrowdfundingFulfillmentReceipt } from './objects/CrowdfundingFulfillmentReceipt.js';
+export { CrowdfundingFulfillmentSchemeEntry } from './objects/CrowdfundingFulfillmentSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
